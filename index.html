@@ -1,0 +1,72 @@
+من زمن<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title></title>GAME MAKERS</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <video autoplay muted loop id="bg-video">
+        <source src="trading-bg.mp4" type="video/mp4">
+    </video>
+
+    <div class="main-container">
+        <div class="glass-card">
+            <div class="header">
+               <img src="my-logo.png" alt="Logo" class="main-logo">
+                <h2>GAME MAKERS <span></span></h2>
+            </div>
+
+            <div class="inputs-grid">
+                <div class="input-group">
+                    <label>زوج العملات</label>
+                    <select id="pair">
+                        <option value="EURUSD">EUR/USD</option>
+                        <option value="XAUUSD">GOLD (XAU/USD)</option>
+                        <option value="GBPUSD">GBP/USD</option>
+                        <option value="BTCUSD">BITCOIN</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>رأس المال ($)</label>
+                    <input type="number" id="capital" value="1000">
+                </div>
+
+                <div class="input-group">
+                    <label>وقف الخسارة (Pips)</label>
+                    <input type="number" id="sl" placeholder="مثلاً: 30">
+                </div>
+            </div>
+
+            <button onclick="startAIAnalysis()" id="mainBtn">
+                <span id="btnText">تحليل بواسطة AI</span>
+                <div class="loader" id="loader"></div>
+            </button>
+
+            <div id="results" class="results-area">
+                <div class="result-card main-lot">
+                    <small>اللوت المناسب (Lot Size)</small>
+                    <h3 id="resLot">0.00</h3>
+                </div>
+                
+                <div class="targets-grid">
+                    <div class="target">
+                        <span>الهدف الأول (TP1)</span>
+                        <strong id="tp1">0.00</strong>
+                    </div>
+                    <div class="target">
+                        <span>الهدف الثاني (TP2)</span>
+                        <strong id="tp2">0.00</strong>
+                    </div>
+                </div>
+                <p id="ai-status" class="ai-msg"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
